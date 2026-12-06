@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>breaux records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">Free shipping on orders of ₱5,000 and up &nbsp;·&nbsp; Use code <b>BREAUX10</b> for 10% off</div>
+<header>
+  <div class="in nav">
+    <a class="brand" href="#home" aria-label="breaux records home">
+      <img class="ic" data-img="logo_icon" alt=""><img class="wm" data-img="word_dark" alt="breaux">
+    </a>
+    <div class="search">
+      <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search song..." autocomplete="off" aria-label="Search song">
+      <div class="suggest" id="suggest"></div>
+    </div>
+    <nav class="menu" id="menu">
+      <a href="#vinyls" data-nav="vinyls">Our Vinyls</a>
+      <a href="#about" data-nav="about">About Us</a>
+    </nav>
+    <div class="actions">
+      <div class="cart-wrap">
+        <button class="cart-btn" id="cartBtn" data-nav="cart" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10l2-8H7"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>
+          <span class="lbl">Cart</span><span class="count" id="cnt">0</span>
+          <svg class="caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg>
+        </button>
+        <div class="mini" id="mini"></div>
+      </div>
+      <button class="login-btn" id="loginBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="loginTxt">LOG IN</span></button>
+      <div class="acct-wrap gone" id="acctWrap">
+        <button class="avatar-btn" id="acctBtn" aria-label="Account menu" aria-haspopup="true"></button>
+        <div class="acct-menu" id="acctMenu"></div>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="page" id="page-home">
+    <div class="hero">
+      <div class="hero-photo" id="heroPhoto"></div>
+      <div class="in hero-in">
+        <img class="h-icon" data-img="logo_icon" alt="">
+        <div class="stack">
+          <img class="h-word" data-img="word_light" alt="breaux records">
+          <div class="cta">
+            <a href="#vinyls" class="btn">SHOP VINYLS</a>
+            <a href="#about" class="btn ghost">OUR STORY</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="in">
+      <div class="sec-head"><h2 class="sec">Best Sellers</h2><a href="#vinyls" class="btn ghost sm">VIEW ALL</a></div>
+      <div class="grid4" id="best"></div>
+
+      <div class="sec-head"><h2 class="sec">New Arrivals</h2></div>
+      <div class="grid4" id="fresh"></div>
+
+      <div class="perks">
+        <div class="perk"><h4>CAREFULLY CURATED</h4><p>Every pressing is hand-picked for quality and authenticity.</p></div>
+        <div class="perk"><h4>SAFE PACKAGING</h4><p>Sturdy mailers so your records arrive flat and scratch-free.</p></div>
+        <div class="perk"><h4>NATIONWIDE SHIPPING</h4><p>Flat ₱150 shipping, free on orders of ₱5,000 and up.</p></div>
+        <div class="perk"><h4>MEMBER PERKS</h4><p>Use code <b>BREAUX10</b> for 10% off your order.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VINYLS -->
+  <section class="page" id="page-vinyls">
+    <div class="vhead"><div class="in">
+      <div><span class="eyebrow">The collection</span><h1>Our Vinyls</h1><p>Every pressing is hand-picked for quality and authenticity.</p></div>
+      <div class="vcount" id="vcount"></div>
+    </div></div>
+    <div class="vbody"><div class="in">
+      <div class="tools">
+        <div class="chips" id="chips">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="Album">Albums</button>
+          <button class="chip" data-f="Single">Singles</button>
+        </div>
+        <select id="sort" aria-label="Sort">
+          <option value="feat">Sort: Featured</option>
+          <option value="plh">Price: Low to High</option>
+          <option value="phl">Price: High to Low</option>
+          <option value="az">Title: A–Z</option>
+        </select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="page" id="page-about">
+    <div class="abanner">
+      <div class="mosaic" id="mosaic"></div>
+      <div class="in abin">
+        <div class="crumb"><a href="#home">Home</a> &nbsp;/&nbsp; About Us</div>
+        <h1>About Us</h1>
+        <p class="tl">Frank Ocean on vinyl, curated by a lifelong fan.</p>
+      </div>
+    </div>
+
+    <div class="story"><div class="in story-grid">
+      <div class="pic-wrap"><div class="bigdisc"></div><div class="pic"><img data-img="hero" alt="Frank Ocean performing on stage"></div></div>
+      <div class="copy">
+        <div class="lg"><img class="ic" data-img="logo_icon" alt=""><img class="wm" data-img="word_light" alt="breaux records"></div>
+        <span class="eyebrow">Our story</span>
+        <h2>Frank Ocean's melodies, pressed on vinyl.</h2>
+        <p>Welcome to <em>breaux records</em>, your premier destination for Frank Ocean vinyl releases. Established in 2024. My passion for Frank Ocean's music drives everything I do. From the soulful melodies that have resonated with me since childhood to the profound impact his music has had on my life, I am dedicated to sharing the magic of Frank Ocean's discography with fellow enthusiasts.</p>
+        <p>As a lifelong fan, I understand the profound connection that music can create, and my mission is to curate a collection that reflects the depth and beauty of Frank Ocean's artistry. Each vinyl in our store is carefully selected to ensure the highest quality and authenticity, providing you with an immersive listening experience that captures the essence of Frank Ocean's transformative journey.</p>
+        <p class="close">Experience the emotion. Feel the music. Welcome to <em>breaux records</em> where Frank Ocean's melodies come to life.</p>
+      </div>
+    </div></div>
+
+    <div class="statsband"><div class="in">
+      <div class="st"><b>2024</b><span>Established</span></div>
+      <div class="st"><b>10</b><span>Pressings</span></div>
+      <div class="st"><b>100%</b><span>Authentic</span></div>
+    </div></div>
+
+    <div class="values"><div class="in">
+      <h2 class="sec">What we stand for</h2>
+      <div class="vgrid">
+        <div class="vcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v2M21 12h-2"/></svg><h4>CAREFULLY CURATED</h4><p>Each vinyl is selected to reflect the depth and beauty of Frank Ocean's artistry.</p></div>
+        <div class="vcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h4>QUALITY &amp; AUTHENTICITY</h4><p>Every pressing is chosen for the highest quality, so what you own is the real thing.</p></div>
+        <div class="vcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><h4>RUN BY A FAN</h4><p>Built by a lifelong listener who wants to share the magic with fellow enthusiasts.</p></div>
+      </div>
+    </div></div>
+
+    <div class="ctaband"><div class="in"><div class="ctabox">
+      <div><h3>Start your collection</h3><p>Browse every pressing in the store.</p></div>
+      <a href="#vinyls" class="btn">SHOP VINYLS</a>
+    </div></div></div>
+  </section>
+
+  <!-- CART -->
+  <section class="page" id="page-cart">
+    <div class="in"><div class="cart-head"><h2 class="sec">Your Cart</h2></div><div id="cartBody"></div></div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section class="page" id="page-checkout">
+    <div class="in"><div class="cart-head"><h2 class="sec">Checkout</h2></div><div id="checkoutBody"></div></div>
+  </section>
+  <section class="page" id="page-profile">
+    <div class="in"><div class="cart-head"><h2 class="sec">My Profile</h2></div><div id="profileBody"></div></div>
+  </section>
+
+  <section class="page" id="page-login"><div id="authLogin"></div></section>
+
+  <section class="page" id="page-signup"><div id="authSignup"></div></section>
+</main>
+
+<footer class="site-foot">
+  <div class="in foot-grid">
+    <div class="foot-brand">
+      <a class="foot-logo" href="#home" aria-label="breaux records home"><img data-img="logo_icon" alt=""><img data-img="word_light" alt="breaux records"></a>
+      <p>Frank Ocean on vinyl, hand-picked and curated by a lifelong fan.</p>
+    </div>
+    <nav class="foot-col" aria-label="Quick links">
+      <h4>Quick links</h4>
+      <a href="#home">Home</a>
+      <a href="#vinyls">Our Vinyls</a>
+      <a href="#about">About Us</a>
+      <a href="#cart">Cart</a>
+      <a href="#profile">My Profile</a>
+    </nav>
+    <div class="foot-col foot-join">
+      <h4>Join the listening club</h4>
+      <p>Restock alerts and new drops, straight to your inbox.</p>
+      <form id="newsForm"><input type="email" required placeholder="you@email.com" aria-label="Email address"><button class="btn" type="submit">Subscribe</button></form>
+    </div>
+  </div>
+  <div class="foot-bar"><div class="in">
+    <span>All Rights Reserved. &copy; <span id="yr"></span> breaux records</span>
+    <span>Free shipping on orders of &#8369;5,000 and up</span>
+  </div></div>
+</footer>
+
+<div class="modal" id="pmodal"><div class="box pbox"><button class="x" data-close aria-label="Close">×</button><div id="pbody"></div></div></div>
+<div id="alerts" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
