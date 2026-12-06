@@ -102,6 +102,15 @@ function renderMini(){
    :`<h4>YOUR CART</h4><p style="font-size:13px;color:#555">Your cart is empty. Time to dig for records!</p><a class="btn sm" href="#vinyls" style="margin-top:10px">BROWSE VINYLS</a>`;
 }
 
+function itemsHTML(){
+  const ids=Object.keys(cart);
+  if(!ids.length)return '';
+  return `<div class="sitems"><h4>ITEMS IN YOUR ORDER <span>(${cartCount()})</span></h4>`+ids.map(id=>{
+    const p=byId(id),q=cart[id];
+    return `<div class="sitem"><div class="sthumb"><img src="${IMGS[id]}" alt="${esc(p.title)}"><span class="sq">${q}</span></div><div class="sinfo"><b>${esc(p.title)}</b><small>${p.type} · ${p.year}</small><small>${q} × ${money(p.price)}</small></div><span class="sline">${money(p.price*q)}</span></div>`;
+  }).join('')+`<a class="slink" href="#cart">Edit cart</a></div>`;
+}
+
 function summaryHTML(withBtn){
   const d=discount(),s=shipping();
   return `<aside class="summary"><h3>ORDER SUMMARY</h3>
@@ -111,7 +120,7 @@ function summaryHTML(withBtn){
     <div class="srow total"><span>Total</span><span>${money(total())}</span></div>
     ${withBtn?`<form class="promo" id="promoForm"><input id="promoIn" placeholder="Promo code" value="${promo||''}" aria-label="Promo code"><button class="btn sm dark">APPLY</button></form><div class="note" id="promoMsg">${promo?'<span class="ok">Code applied.</span>':'Try BREAUX10 for 10% off.'}</div>
     <div class="note">Free shipping on orders of ₱5,000 and up.</div>
-    <a class="btn" href="#checkout">PROCEED TO CHECKOUT</a>`:''}
+    <a class="btn" href="#checkout">PROCEED TO CHECKOUT</a>`:itemsHTML()}
   </aside>`;
 }
 
@@ -132,6 +141,17 @@ function renderCart(){
   </div>${summaryHTML(true)}</div>`;
 }
 
+const PAYS=[
+ {v:'Cash on Delivery',t:'Cash on Delivery',s:'Pay when it arrives',note:'Prepare the exact amount for the courier. Orders are confirmed by text before shipping.',
+  icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></svg>'},
+ {v:'GCash',t:'GCash',s:'Pay with your e-wallet',note:'You will get a GCash number and reference code by email after placing your order.',
+  icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>'},
+ {v:'Bank Transfer',t:'Bank Transfer',s:'Send from your bank app',note:'Bank details are sent by email. Please include your order number as the transfer reference.',
+  icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 4l9 5.5"/><path d="M5 10v7M9.5 10v7M14.5 10v7M19 10v7"/><path d="M3.5 20h17"/></svg>'},
+ {v:'Credit/Debit Card',t:'Credit / Debit Card',s:'Visa, Mastercard',note:'Demo store: no card details are collected and nothing is charged.',
+  icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>'}
+];
+
 function renderCheckout(){
   if(renderCheckout.done)return;
   if(!cartCount()){
@@ -146,11 +166,9 @@ function renderCheckout(){
     <div><label>City</label><input name="city" required></div>
     <div><label>Postal code</label><input name="zip" required pattern="[0-9]{4}" placeholder="4 digits"></div>
     <div class="full"><label>Order notes (optional)</label><textarea name="notes"></textarea></div>
-    <div class="full"><label>Payment method</label><div class="pay">
-      <label><input type="radio" name="pay" value="Cash on Delivery" checked> Cash on Delivery</label>
-      <label><input type="radio" name="pay" value="GCash"> GCash</label>
-      <label><input type="radio" name="pay" value="Bank Transfer"> Bank Transfer</label>
-      <label><input type="radio" name="pay" value="Credit/Debit Card"> Card</label></div></div>
+    <div class="full"><span class="plabel">Payment method</span>
+      <div class="payopts" role="radiogroup" aria-label="Payment method">${PAYS.map((m,i)=>`<label class="po"><input type="radio" name="pay" value="${m.v}"${i?'':' checked'}><span class="pi">${m.icon}</span><span class="pt"><b>${m.t}</b><small>${m.s}</small></span><span class="pk" aria-hidden="true"></span></label>`).join('')}</div>
+      <p class="paynote" id="payNote">${PAYS[0].note}</p></div>
     <div class="full"><button class="btn" style="width:100%">PLACE ORDER · ${money(total())}</button><p class="note">This is a demo store. No real payment is taken.</p></div>
   </form>${summaryHTML(false)}</div>`;
 }
@@ -426,6 +444,7 @@ sg.addEventListener('click',()=>sg.classList.remove('open'));
 /* forms (delegated) */
 document.addEventListener('change',e=>{
   if(e.target.id==='avFile'){setAvatar(e.target.files[0]);e.target.value=''}
+  if(e.target.name==='pay'){const m=PAYS.find(x=>x.v===e.target.value),n=$('#payNote');if(m&&n)n.textContent=m.note}
 });
 const onSubmit=e=>{
   const f=e.target;
